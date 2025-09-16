@@ -1,0 +1,205 @@
+/* Reiniciar márgenes y rellenos */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Contenedor principal */
+.custom-container-expand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* Tarjetas */
+.custom-cards-expand {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+/* Tarjetas individuales */
+.custom-card-expand {
+  position: relative;
+  width: 100px;
+  height: 400px;
+  background-color: #250C30;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #250C30;
+}
+
+/* Las tarjetas se expanden al hacer hover */
+.custom-card-expand:hover {
+  width: 250px;
+  z-index: 1;
+}
+
+/* Colores de las tarjetas */
+.custom-card-1 {
+  background-color: #5ac0e5;
+}
+
+.custom-card-2 {
+  background-color: #a142f5;
+}
+
+.custom-card-3 {
+  background-color: #f5a142;
+}
+
+/* Ajustes para el texto superpuesto */
+.custom-card-expand h2 {
+  font-size: 14px;
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg); /* Combina los transform */
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Ocultar el título y mostrar la imagen al hacer hover */
+.custom-card-expand:hover h2 {
+  opacity: 0;
+}
+
+.custom-expandable-image {
+  position: absolute; /* Asegúrate de que la imagen esté en posición absoluta */
+  top: 0;
+  left: 0;
+  width: 100%; /* Asegúrate de que la imagen ocupe todo el ancho */
+  height: 100%; /* Asegúrate de que la imagen ocupe toda la altura */
+  object-fit: cover; /* Asegura que la imagen se ajuste bien sin distorsión */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0; /* Asegura que la imagen esté detrás del texto */
+}
+
+.custom-card-expand:hover .custom-expandable-image {
+  opacity: 1;
+}
+
+/* Contenedor de la información */
+.custom-info-content-expand {
+  flex-grow: 1;
+  background-color: #250C30;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 350px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(143, 143, 143, 0.979);
+}
+
+.custom-info-content-expand p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  max-width: 300px;
+  color: #fff;
+}
+
+.custom-info-content-expand .custom-btn {
+  background-color: #72c0e5;
+  color: rgb(255, 255, 255);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.custom-info-content-expand .custom-btn:hover {
+  background-color: #5a9ec7;
+}
+
+/* Ajustes Responsivos */
+
+/* Pantallas medianas (menos de 1200px) */
+@media screen and (max-width: 1200px) {
+  .custom-container-expand {
+      justify-content: center;
+      align-items: center;
+      padding: 10px; /* Reducción del padding */
+  }
+
+  .custom-cards-expand {
+      gap: 15px;
+      justify-content: center; /* Centra las tarjetas */
+  }
+
+  .custom-card-expand {
+      width: 140px; /* Ajuste de ancho */
+      height: 300px; /* Ajuste de altura */
+  }
+
+  .custom-info-content-expand {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 350px;
+      padding: 15px; /* Reducción de padding */
+  }
+}
+
+/* Pantallas pequeñas (menos de 768px) */
+@media screen and (max-width: 768px) {
+  .custom-container-expand {
+      flex-direction: column;
+      padding: 10px; /* Reducción del padding */
+  }
+
+  .custom-cards-expand {
+      flex-wrap: nowrap;
+      gap: 10px;
+      justify-content: center; /* Centra las tarjetas en pantallas pequeñas */
+  }
+
+  .custom-card-expand {
+      width: 120px; /* Ajuste de ancho */
+      height: 250px; /* Ajuste de altura */
+      flex-shrink: 0;
+  }
+
+  .custom-info-content-expand {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 300px; /* Ajuste de ancho para pantallas pequeñas */
+      padding: 10px; /* Reducción del padding */
+  }
+
+  .custom-info-content-expand p {
+      text-align: justify;
+      font-size: 14px;
+  }
+
+  .custom-card-expand h2 {
+      font-size: 12px;
+  }
+
+  .custom-card-expand:hover {
+      width: 120px; /* Evita que la tarjeta se expanda en pantallas pequeñas */
+  }
+
+  .custom-expandable-image {
+      transform: none;
+      filter: none;
+  }
+}
+
+
